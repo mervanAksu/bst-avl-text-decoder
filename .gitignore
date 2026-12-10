@@ -1,0 +1,12 @@
+# Derleme ciktilari
+lib/*.o
+bin/*.exe
+bin/program
+
+# Arsiv ve IDE dosyalari
+*.zip
+*.rar
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db

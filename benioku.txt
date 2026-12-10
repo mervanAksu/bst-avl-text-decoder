@@ -1,0 +1,3 @@
+-uygulamaya giriş yapıldığında firma ismi seçilebilsin, eklenebilsin
+-login ekranı
+-
