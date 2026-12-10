@@ -21,16 +21,6 @@ Proje, **STL hazır veri yapıları (`vector`, `list`, `stack`, `string` vb.) ve
 
 ---
 
-## Öne Çıkan Teknik Özellikler
-
-- **Sıfır Özyineleme (Stack-Overflow Korumalı):** Hem BST ekleme/dolaşma hem de AVL ekleme/dengeleme/yaprak sayma tamamen yinelemeli (*iterative*) olarak yazılmıştır. 9.998 derinlikli sıralı (bozuk) ağaçlarda dahi yığın taşması yaşanmaz.
-- **$O(\sqrt{n})$ Azalan Bölen Çıkarımı:** Bölenler $2 \dots \sqrt{n}$ aralığında taranır; eşlenik büyük bölenler doğrudan, küçük bölenler ters sırayla eklenerek büyükten küçüğe ekleme kuralı bozulmadan yüksek hız sağlanır.
-- **$O(1)$ Ek Bellekli Ağaç Temizleme:** Hem BST hem AVL yıkıcıları sol dalları sağa döndürerek düz zincire (*vine*) çevirip ek yığın belleği kullanmadan düğümleri serbest bırakır.
-- **64 KB Tamponlu Dosya Okuma:** `std::string` veya `std::stringstream` olmadan ikili (*binary*) tampon üzerinden doğrudan tam sayı ayrıştırması yapılır; her satır işlendikten hemen sonra ağaç belleği geri verilir.
-- **Sıkı OOP ve Başlık/Kaynak Ayrımı:** Tüm sınıfların `.hpp` ve `.cpp` dosyaları ayrılmıştır; başlık dosyalarında metot gövdesi bulunmaz.
-
----
-
 ## Proje Yapısı
 
 ```text
@@ -60,7 +50,6 @@ Proje, **STL hazır veri yapıları (`vector`, `list`, `stack`, `string` vb.) ve
 ├── bin/                   # Çalıştırılabilir dosya (program.exe)
 ├── doc/                   # Proje raporu (Rapor.pdf)
 ├── Data.txt               # Örnek girdi veri dosyası
-├── benioku.txt            # Kısa kullanım notu
 └── makefile               # MinGW derleme ve çalıştırma dosyası
 ```
 
@@ -100,14 +89,3 @@ Farklı bir veri dosyasıyla çalıştırmak için:
 ```bash
 bin\program.exe yol/ornek_veri.txt
 ```
-
----
-
-## Örnek Performans Testleri (MinGW GCC 6.3.0)
-
-| Senaryo | Veri Boyutu | Süre | Sonuç |
-| --- | --- | --- | --- |
-| Örnek `Data.txt` | 29 satır, 68,8 KB (en büyük $h = 962$) | 83,8 ms | Doğru cümle üretildi |
-| Bozuk (Skewed) BST | 9.998 artan + 9.998 azalan sayı ($h = 9997$) | 574,5 ms | Yığın taşması yok |
-| Tüm Sayılar AVL Doğrulaması | `2..9999` (9.998 satır) | 91,0 ms | %100 eşleşme |
-| Büyük Dosya Stres Testi | 500 satır × 1.000 sayı (2,45 MB) | 1,10 sn | Sabit bellek, hatasız |
